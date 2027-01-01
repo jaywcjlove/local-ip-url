@@ -1,7 +1,8 @@
-const address = require('./')();
+const localIpUrl = require('./');
 const url = require('url');
 
 module.exports = function prepareUrls(option = {}) {
+  const address = localIpUrl();
   const { protocol, host, port } = option;
   const formatUrl = hostname =>
     url.format({
