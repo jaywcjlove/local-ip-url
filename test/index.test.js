@@ -102,6 +102,17 @@ describe('localIpUrl', () => {
     expect(result).toBe('fe80::1');
   });
 
+  it('should ignore RFC 2544 fake-ip addresses when resolving private IPv4', () => {
+    os.networkInterfaces.mockReturnValue({
+      lo0: [{ family: 'IPv4', address: '127.0.0.1' }],
+      en0: [{ family: 'IPv4', address: '10.102.1.128' }],
+      utun1024: [{ family: 'IPv4', address: '198.18.0.1' }],
+    });
+    expect(localIpUrl('private')).toBe('127.0.0.1');
+    expect(localIpUrl('private', 'ipv4')).toBe('127.0.0.1');
+    expect(localIpUrl('public')).toBe('10.102.1.128');
+  });
+
   it('should throw an error when an invalid family is provided', () => {
     expect(() => {
       localIpUrl('private', 'invalid');

@@ -26,8 +26,13 @@ function isPrivate(addr) {
     /^::$/.test(addr);
 };
 
+// RFC 2544 benchmarking range, commonly used by TUN/fake-ip proxies.
+function isBenchmark(addr) {
+  return /^(::f{4}:)?198\.(18|19)\.([0-9]{1,3})\.([0-9]{1,3})$/i.test(addr);
+};
+
 function isPublic(addr) {
-  return !isPrivate(addr);
+  return !isPrivate(addr) && !isBenchmark(addr);
 };
 
 //
